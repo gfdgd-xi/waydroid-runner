@@ -192,10 +192,19 @@ sudo apt install lxc
 
 ## 源码安装教程
 ```bash
+# 构建依赖（dpkg-buildpackage）
+sudo apt install -y build-essential debhelper fakeroot
 git clone https://gitee.com/gfdgd-xi/waydroid-runner
 cd waydroid-runner 
-make install -j4
+make install
 ```
+
+也可以只构建不安装（使用 `dpkg-buildpackage` 打包，产物为项目目录下的 `spark-waydroid-runner.deb`）：
+```bash
+make build
+```
+
+> 注意：包版本号在构建时自动取自 `information.json` 中的 `Version` 字段，无需手动维护 `debian/changelog`。
 
 ## 参与贡献
 @Telegram HuskyDG 巨佬贡献的 `Magisk` 安装到 `/system` 分区的方案和他的 `Magisk-Delta`  

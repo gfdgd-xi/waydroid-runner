@@ -31,3 +31,13 @@ build*/
 .cache/*
 
 __pycache__
+
+# Debian 构建产物（dpkg-buildpackage）
+*.deb
+debian/.debhelper/
+debian/spark-waydroid-runner/
+debian/files
+debian/*.substvars
+debian/debhelper-build-stamp
+debian/*.debhelper
+debian/*.debhelper.log

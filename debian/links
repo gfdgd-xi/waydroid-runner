@@ -1,0 +1,2 @@
+/opt/apps/spark-waydroid-runner/files/waydroid-runner /usr/bin/waydroid-runner
+/opt/apps/spark-waydroid-runner/files/AutoShell/main.py /usr/bin/waydroid-runner-auto-install-bash

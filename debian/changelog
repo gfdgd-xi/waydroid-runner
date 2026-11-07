@@ -1,0 +1,8 @@
+spark-waydroid-runner (1.2.2.0~260314) unstable; urgency=medium
+
+  * 打包方式迁移至 dpkg-buildpackage。
+  * 注意：实际打包版本号在构建时自动取自 information.json 中的
+    Version 字段（见 debian/rules 的 override_dh_gencontrol），
+    此处版本仅为占位，更新版本时只需修改 information.json。
+
+ -- gfdgd xi <3025613752@qq.com>  Sat, 14 Mar 2026 09:00:00 +0800

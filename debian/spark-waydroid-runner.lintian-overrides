@@ -1,0 +1,13 @@
+# 本包遵循 Spark Store（deepin/UOS）的 /opt/apps 目录布局，而非 FHS
+spark-waydroid-runner: dir-or-file-in-opt
+# 脚本的可执行权限与仓库原始状态保持一致：
+# 部分 Python 脚本由主程序直接执行（需保留可执行位），
+# 部分脚本无 shebang、由 python3/bash 前缀方式调用
+spark-waydroid-runner: executable-not-elf-or-script
+spark-waydroid-runner: script-not-executable
+# 脚本统一使用 #!/usr/bin/env，保证跨发行版可用
+spark-waydroid-runner: script-uses-bin-env
+# 暂未编写 man 手册
+spark-waydroid-runner: no-manual-page
+# 维护脚本有意不使用 set -e（兼容各发行版桌面环境，失败不影响安装）
+spark-waydroid-runner: maintainer-script-ignores-errors

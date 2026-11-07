@@ -1,0 +1,27 @@
+Source: spark-waydroid-runner
+Section: utils
+Priority: optional
+Maintainer: gfdgd xi <3025613752@qq.com>
+Homepage: https://gitee.com/gfdgd-xi/waydroid-runner
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+
+Package: spark-waydroid-runner
+Architecture: all
+Depends: python3,
+         python3-pip,
+         deepin-terminal | mate-terminal | gnome-terminal | xfce4-terminal,
+         curl,
+         python3-requests,
+         adb,
+         fonts-noto-cjk,
+         python3-numpy,
+         wget,
+         aria2,
+         python3-pyqt6,
+         python3-urllib3,
+         zenity
+Recommends: aapt, python3-matplotlib, inotify-tools
+Description: Waydroid 运行器
+ 一个基于 PyQt6 编写的 Waydroid 图形化管理工具，支持安装/管理 Waydroid、
+ 安装 APK、安装 Magisk/Libhoudini/Widevine、下载系统镜像等功能。

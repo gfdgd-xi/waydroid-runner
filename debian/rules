@@ -1,0 +1,56 @@
+#!/usr/bin/make -f
+# 使用 debhelper 构建 spark-waydroid-runner 的 deb 包
+# 本项目无需编译，文件整理在 install 阶段完成（与旧版 Makefile 的 build 目标一致）
+# 注意：包版本号在构建时自动取自 information.json 中的 Version 字段，
+# 因此发布新版本时只需更新 information.json，无需手动维护 debian/changelog
+
+PACKAGE  := spark-waydroid-runner
+FILESDIR := debian/$(PACKAGE)/opt/apps/$(PACKAGE)/files
+VERSION  := $(shell python3 -c 'import json; print(json.load(open("information.json"))["Version"])')
+
+# 需要打包的程序文件（mainwindow.py 单独复制并改名为 waydroid-runner）
+PROGRAM_FILES := information.json Language.json waydroid-runner-update-bug launch.sh \
+	LICENSE defult.svg defult.png runner.svg menu.svg icon.png getxmlimg.py builer.svg \
+	Download.py updatekiller.py AutoShell AutoConfig.py Model UI \
+	ConfigLanguareRunner-help.json ConfigLanguareRunner.py ProgramFen.py \
+	BuildDesktop.py Runner_tools Icon
+
+%:
+	dh $@ --buildsystem=none
+
+override_dh_clean:
+	dh_clean
+	python3 RemovePycacheFile.py
+
+override_dh_auto_install:
+	# 收集程序文件
+	mkdir -p $(FILESDIR)
+	cp -a mainwindow.py $(FILESDIR)/waydroid-runner
+	cp -a $(PROGRAM_FILES) $(FILESDIR)/
+	rm -rf $(FILESDIR)/Help/information
+	# 更新构建时间
+	python3 UpdateTime.py "$(FILESDIR)"
+	# 清理 __pycache__ 等缓存文件
+	python3 RemovePycacheFile.py
+	# 统一权限，不依赖仓库/工作区中不稳定的权限位
+	# （例如 git 仓库中 mainwindow.py 记录为 100644，若仅依赖 cp -a 复制
+	#   会导致安装后 /usr/bin/waydroid-runner 指向的文件不可执行）
+	# 脚本类 755：主程序、AutoShell 框架及其 command 子命令、Runner_tools 的 py/sh 脚本
+	chmod 755 $(FILESDIR)/waydroid-runner $(FILESDIR)/waydroid-runner-update-bug
+	find $(FILESDIR) -type f \( -name "*.py" -o -name "*.sh" \) -exec chmod 755 {} +
+	chmod 755 $(FILESDIR)/AutoShell/command/*
+	# 数据文件 644：图片、配置、许可证、APK/镜像等
+	find $(FILESDIR) -type f \( -name "*.png" -o -name "*.svg" -o -name "*.jpg" \
+		-o -name "*.json" -o -name "*.ui" -o -name "*.apk" -o -name "*.img" \
+		-o -name "*.xz" -o -name "LICENSE" \) -exec chmod 644 {} +
+	# 安装桌面入口与图标（保持 Spark Store 的目录结构）
+	install -Dm 644 debian/spark-waydroid-runner.desktop \
+		debian/$(PACKAGE)/usr/share/applications/spark-waydroid-runner.desktop
+	install -Dm 644 debian/spark-waydroid-runner.desktop \
+		debian/$(PACKAGE)/opt/apps/$(PACKAGE)/entries/applications/spark-waydroid-runner.desktop
+	install -Dm 644 debian/spark-waydroid-runner.svg \
+		debian/$(PACKAGE)/usr/share/icons/apps/256/spark-waydroid-runner.svg
+
+# 包版本号取自 information.json（覆盖 debian/changelog 中的版本）
+override_dh_gencontrol:
+	dh_gencontrol -- -v$(VERSION)

@@ -1,0 +1,12 @@
+#!/bin/bash
+# 重建 /usr/bin 软链接（软链接本体由 dpkg 管理，见 debian/links）
+# 此处兜底是因为旧版本的 postrm 在升级（upgrade）时会无条件
+# rm -f 掉这两个软链接，导致从旧版本升级后软链接丢失
+ln -sf /opt/apps/spark-waydroid-runner/files/waydroid-runner                   /usr/bin/waydroid-runner
+ln -sf /opt/apps/spark-waydroid-runner/files/AutoShell/main.py                /usr/bin/waydroid-runner-auto-install-bash
+
+# 刷新图标缓存
+# 因为 Ubuntu 的问题，省略
+gtk-update-icon-cache /usr/share/icons/bloom > /dev/null | true
+# 向服务器返回安装数加1（不显示内容且忽略错误）
+python3 /opt/apps/spark-waydroid-runner/files/Download.py 1.1.0 > /dev/null | true
